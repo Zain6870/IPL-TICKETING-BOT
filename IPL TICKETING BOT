@@ -1,0 +1,45 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+
+driver = webdriver.Chrome()
+
+
+driver.get("https://shop.royalchallengers.com/ticket")
+driver.maximize_window()
+
+try:
+    wait = WebDriverWait(driver, 10)  # Wait up to 10 seconds
+    ticket_button = wait.until(EC.element_to_be_clickable((By.XPATH, "//button[contains(@class, 'chakra-button')]")))
+    ticket_button.click()
+    print("Clicked on the ticket booking button!")
+except Exception as e:
+    print(f"Error: {e}")
+    print("Ticket booking button not found. Check the XPath.")
+try:
+    stand = driver.find_element(By.XPATH, "//button[contains(text(),'West Stand')]")  # Example stand
+    stand.click()
+except:
+    print("Could not find the stand selection.")
+time.sleep(2)
+
+
+try:
+    ticket_quantity = driver.find_element(By.NAME, "quantity")  # Modify if different
+    ticket_quantity.send_keys('2')  # Select 2 tickets
+except:
+    print("Ticket selection failed.")
+time.sleep(2)
+
+
+try:
+    checkout_button = driver.find_element(By.ID, "checkout")  # Modify if necessary
+    checkout_button.click()
+except:
+    print("Checkout button not found.")
+time.sleep(3)
+
+
+driver.quit()
